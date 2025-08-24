@@ -12,6 +12,7 @@ import About from './components/About/About';
 import Portfolio from './components/Portfolio/Portfolio';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import ParallaxBackground from './components/ParallaxBackground/ParallaxBackground';
 
 const App = () => {
   const { currentTheme, toggleTheme } = useTheme();
@@ -19,6 +20,7 @@ const App = () => {
   return (
     <ThemeProvider theme={currentTheme === 'light' ? lightTheme : darkTheme}>
       <GlobalStyles />
+      <ParallaxBackground />
       <Header toggleTheme={toggleTheme} currentTheme={currentTheme} />
       <Hero />
       <Services />

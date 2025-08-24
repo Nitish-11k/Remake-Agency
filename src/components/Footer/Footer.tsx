@@ -69,8 +69,9 @@ const FooterLinkAnchor = styled.button`
   font-size: 0.9rem;
   cursor: pointer;
   padding: 0;
+  margin: 0;
   text-align: left;
-  width: 100%;
+  width: auto;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
@@ -148,12 +149,13 @@ const FooterDescription = styled.p`
 const FooterBottomLinks = styled.div`
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  align-items: center;
+  gap: 0;
   margin-top: 1rem;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.5rem;
   }
 `;
 
@@ -266,7 +268,7 @@ const Footer = () => {
           </Copyright>
           <FooterBottomLinks>
             <FooterLinkAnchor onClick={() => handleFooterNavClick('contact')}>Privacy Policy</FooterLinkAnchor>
-            <span style={{ margin: '0 1rem', color: '#6b7280' }}>|</span>
+            <span style={{ color: '#6b7280', margin: '0 0.5rem' }}>|</span>
             <FooterLinkAnchor onClick={() => handleFooterNavClick('contact')}>Terms of Service</FooterLinkAnchor>
           </FooterBottomLinks>
         </FooterBottom>

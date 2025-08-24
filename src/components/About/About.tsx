@@ -1,18 +1,104 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { FiTarget, FiZap, FiBarChart } from 'react-icons/fi';
+import { useTheme } from '../../hooks/useTheme';
 
 const AboutSection = styled.section`
   padding: 5rem 0;
   background: ${({ theme }) => theme.colors.surface};
   position: relative;
+  overflow: hidden;
+`;
+
+const BackgroundImage = styled.div<{ $isLightTheme: boolean }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: ${({ $isLightTheme }) => 
+    $isLightTheme 
+      ? 'url("https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2")'
+      : 'url("https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2")'
+  };
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: ${({ $isLightTheme }) => $isLightTheme ? 0.6 : 0.4};
+  transition: opacity 0.8s ease;
+  z-index: 1;
+  
+  /* Very visible fallback for testing */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: ${({ $isLightTheme }) => 
+      $isLightTheme 
+        ? 'linear-gradient(45deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)'
+        : 'linear-gradient(45deg, #2c3e50 0%, #34495e 50%, #7f8c8d 100%)'
+    };
+    opacity: ${({ $isLightTheme }) => $isLightTheme ? 0.2 : 0.3};
+    z-index: -1;
+  }
+`;
+
+// Alternative image component as fallback
+const BackgroundImageAlt = styled.img<{ $isLightTheme: boolean }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: ${({ $isLightTheme }) => $isLightTheme ? 0.6 : 0.4};
+  transition: opacity 0.8s ease;
+  z-index: 1;
+  pointer-events: none;
+`;
+
+// Test div to verify styling is working
+const TestBackground = styled.div<{ $isLightTheme: boolean }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: ${({ $isLightTheme }) => 
+    $isLightTheme 
+      ? 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1)'
+      : 'linear-gradient(45deg, #2c3e50, #34495e, #7f8c8d)'
+  };
+  opacity: ${({ $isLightTheme }) => $isLightTheme ? 0.3 : 0.4};
+  z-index: 0;
+  transition: opacity 0.8s ease;
+`;
+
+const ParallaxOverlay = styled.div<{ $isLightTheme: boolean }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: ${({ theme, $isLightTheme }) => 
+    $isLightTheme 
+      ? `linear-gradient(135deg, ${theme.colors.surface}80 0%, ${theme.colors.background}80 100%)`
+      : `linear-gradient(135deg, ${theme.colors.background}60 0%, ${theme.colors.surface}60 100%)`
+  };
+  z-index: 2;
+  transition: all 0.8s ease;
 `;
 
 const Container = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
+  position: relative;
+  z-index: 3;
 `;
 
 const SectionHeader = styled.div`
@@ -71,79 +157,56 @@ const StatCard = styled.div`
   text-align: center;
   padding: 2rem;
   background: ${({ theme }) => theme.colors.background};
-  border-radius: 20px;
-  box-shadow: ${({ theme }) => theme.shadows.small};
+  border-radius: 15px;
   border: 1px solid ${({ theme }) => theme.colors.border};
+  box-shadow: ${({ theme }) => theme.shadows.small};
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: ${({ theme }) => theme.gradients.accent};
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
-  }
-
-  &:hover::before {
-    transform: scaleX(1);
-  }
 
   &:hover {
     transform: translateY(-5px);
     box-shadow: ${({ theme }) => theme.shadows.medium};
+    border-color: ${({ theme }) => theme.colors.primary};
   }
 `;
 
 const StatNumber = styled.div`
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: ${({ theme }) => theme.colors.primary};
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 4px rgba(20, 50, 130, 0.1);
 `;
 
 const StatLabel = styled.div`
   font-size: 1rem;
   color: ${({ theme }) => theme.colors.textSecondary};
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-weight: 500;
 `;
 
 const FeaturesGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: 2rem;
+  margin-top: 3rem;
 `;
 
 const FeatureCard = styled.div`
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+  gap: 1.5rem;
   padding: 1.5rem;
   background: ${({ theme }) => theme.colors.background};
   border-radius: 15px;
-  box-shadow: ${({ theme }) => theme.shadows.small};
   border: 1px solid ${({ theme }) => theme.colors.border};
   transition: all 0.3s ease;
 
   &:hover {
     transform: translateX(10px);
+    border-color: ${({ theme }) => theme.colors.primary};
     box-shadow: ${({ theme }) => theme.shadows.medium};
-    border-color: ${({ theme }) => theme.colors.accent};
   }
 `;
 
 const FeatureIcon = styled.div`
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
   background: ${({ theme }) => theme.gradients.primary};
   border-radius: 15px;
   display: flex;
@@ -152,67 +215,57 @@ const FeatureIcon = styled.div`
   color: white;
   font-size: 1.5rem;
   flex-shrink: 0;
-  box-shadow: ${({ theme }) => theme.shadows.small};
 `;
 
 const FeatureContent = styled.div``;
 
-const FeatureTitle = styled.h4`
-  font-size: 1.1rem;
+const FeatureTitle = styled.h3`
+  font-size: 1.2rem;
   margin-bottom: 0.5rem;
   color: ${({ theme }) => theme.colors.text};
   font-weight: 600;
-  text-shadow: 0 1px 2px rgba(20, 50, 130, 0.1);
 `;
 
 const FeatureDescription = styled.p`
+  font-size: 1rem;
   color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin: 0;
-  font-weight: 500;
+  line-height: 1.6;
 `;
 
 const AboutImage = styled.div`
-  text-align: center;
   position: relative;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: ${({ theme }) => theme.shadows.large};
 `;
 
 const ImagePlaceholder = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: ${({ theme }) => theme.gradients.primary};
-  border-radius: 25px;
-  padding: 4rem 2rem;
-  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  box-shadow: ${({ theme }) => theme.shadows.large};
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-    transform: translateX(-100%);
-    transition: transform 0.6s ease;
-  }
-
-  &:hover::before {
-    transform: translateX(100%);
-  }
+  padding: 3rem;
+  color: white;
+  z-index: 2;
 `;
 
 const ImageTitle = styled.h3`
   font-size: 1.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   font-weight: 700;
   color: white;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.3);
   position: relative;
   z-index: 2;
+  opacity: 1;
 `;
 
 const ImageDescription = styled.p`
@@ -251,8 +304,64 @@ const CTAButton = styled(motion.button)`
 `;
 
 const About = () => {
+  const { currentTheme } = useTheme();
+  const imageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Debug logging
+    console.log('Current theme:', currentTheme);
+    console.log('Background image should be visible:', currentTheme === 'light');
+    
+    const handleScroll = () => {
+      if (!imageRef.current) return;
+      
+      const scrolled = window.pageYOffset;
+      const rect = imageRef.current.getBoundingClientRect();
+      const elementTop = rect.top + scrolled;
+      
+      if (scrolled > elementTop - window.innerHeight) {
+        const progress = (scrolled - (elementTop - window.innerHeight)) / (window.innerHeight + rect.height);
+        const yPos = progress * 50; // Subtle parallax movement
+        
+        if (imageRef.current) {
+          imageRef.current.style.transform = `translateY(${yPos}px)`;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentTheme]);
+
+  // Test image loading
+  useEffect(() => {
+    if (currentTheme === 'light') {
+      const testImg = new Image();
+      testImg.onload = () => console.log('Light theme background image loaded successfully');
+      testImg.onerror = () => console.log('Light theme background image failed to load');
+      testImg.src = 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
+    } else {
+      const testImg = new Image();
+      testImg.onload = () => console.log('Dark theme background image loaded successfully');
+      testImg.onerror = () => console.log('Dark theme background image failed to load');
+      testImg.src = 'https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
+    }
+  }, [currentTheme]);
+
   return (
     <AboutSection id="about">
+      <BackgroundImage $isLightTheme={currentTheme === 'light'} />
+      <BackgroundImageAlt 
+        src={currentTheme === 'light' 
+          ? "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+          : "https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+        }
+        alt="Business team planning strategy"
+        $isLightTheme={currentTheme === 'light'}
+      />
+      <TestBackground $isLightTheme={currentTheme === 'light'} />
+      <ParallaxOverlay $isLightTheme={currentTheme === 'light'} />
+      
       <Container>
         <SectionHeader>
           <SectionTitle>
@@ -325,7 +434,7 @@ const About = () => {
             </FeaturesGrid>
           </AboutContent>
 
-          <AboutImage>
+          <AboutImage ref={imageRef}>
             <ImagePlaceholder>
               <ImageTitle>Your Success is Our Mission</ImageTitle>
               <ImageDescription>

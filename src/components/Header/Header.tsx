@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
+import Logo from './Logo';
 
 interface HeaderProps {
   toggleTheme: () => void;
@@ -39,17 +40,7 @@ const HeaderContent = styled.div`
   }
 `;
 
-const Logo = styled.div`
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: ${({ theme }) => theme.colors.primary};
-  cursor: pointer;
-  transition: all 0.3s ease;
 
-  &:hover {
-    transform: scale(1.05);
-  }
-`;
 
 const Nav = styled.nav`
   display: flex;
@@ -208,7 +199,7 @@ const Header = ({ toggleTheme, currentTheme }: HeaderProps) => {
   return (
     <HeaderContainer $isScrolled={isScrolled}>
       <HeaderContent>
-        <Logo onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Keva</Logo>
+        <Logo onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
         
         <Nav>
           <NavLink href="#home" onClick={handleNavClick}>Home</NavLink>
