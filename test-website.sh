@@ -1,0 +1,40 @@
+#!/bin/bash
+
+echo "🌐 Testing Keva Website..."
+echo "=========================="
+
+# Check if development server is running
+if curl -s http://localhost:3000 > /dev/null 2>&1; then
+    echo "✅ Development server is running on http://localhost:3000"
+    echo ""
+    echo "🎉 Your Keva website is now live!"
+    echo ""
+    echo "📱 Open your browser and navigate to:"
+    echo "   http://localhost:3000"
+    echo ""
+    echo "🔧 Features to test:"
+    echo "   - Theme toggle (dark/light mode)"
+    echo "   - Responsive design (resize browser window)"
+    echo "   - Smooth scrolling navigation"
+    echo "   - Animations and hover effects"
+    echo "   - Mobile menu (on small screens)"
+    echo ""
+    echo "📱 Test responsive design:"
+    echo "   - Desktop: 1200px+ width"
+    echo "   - Tablet: 768px - 1024px width"
+    echo "   - Mobile: < 768px width"
+    echo ""
+    echo "🎨 Test theme switching:"
+    echo "   - Click the sun/moon icon in the header"
+    echo "   - Notice color changes throughout the site"
+    echo ""
+    echo "📝 If you encounter any issues:"
+    echo "   1. Check the browser console for errors"
+    echo "   2. Ensure all dependencies are installed"
+    echo "   3. Try refreshing the page"
+    echo ""
+    echo "🚀 Happy testing!"
+else
+    echo "❌ Development server is not running"
+    echo "   Start it with: npm start"
+fi
