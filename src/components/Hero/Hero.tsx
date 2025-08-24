@@ -11,6 +11,7 @@ const HeroSection = styled.section`
   display: flex;
   align-items: center;
   padding-top: 120px;
+  scroll-margin-top: 80px;
 `;
 
 const BackgroundAnimation = styled.div`
@@ -346,18 +347,24 @@ const PlayButton = styled(motion.button)`
 const StatsSection = styled(motion.div)`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: clamp(1.5rem, 4vw, 2rem);
   margin-top: 4rem;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: clamp(1.2rem, 3vw, 1.5rem);
+    margin-top: 3rem;
+  }
+  
+  @media (max-width: 480px) {
+    gap: clamp(1rem, 2.5vw, 1.2rem);
+    margin-top: 2.5rem;
   }
 `;
 
 const StatCard = styled(motion.div)`
   text-align: center;
-  padding: 2rem;
+  padding: clamp(1.5rem, 4vw, 2rem);
   background: ${({ theme }) => theme.colors.surface};
   border-radius: 25px;
   box-shadow: ${({ theme }) => theme.shadows.small};
@@ -386,22 +393,52 @@ const StatCard = styled(motion.div)`
     transform: translateY(-5px);
     box-shadow: ${({ theme }) => theme.shadows.medium};
   }
+  
+  @media (max-width: 768px) {
+    padding: clamp(1.2rem, 3vw, 1.5rem);
+    border-radius: 20px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: clamp(1rem, 2.5vw, 1.2rem);
+    border-radius: 18px;
+  }
 `;
 
 const StatNumber = styled.div`
-  font-size: 2.8rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 900;
   color: ${({ theme }) => theme.colors.primary};
   margin-bottom: 0.8rem;
   text-shadow: 0 2px 4px rgba(20, 50, 130, 0.1);
+  
+  @media (max-width: 768px) {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    margin-bottom: 0.6rem;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: clamp(1.5rem, 3.5vw, 1.8rem);
+    margin-bottom: 0.5rem;
+  }
 `;
 
 const StatLabel = styled.div`
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
   color: ${({ theme }) => theme.colors.textSecondary};
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 600;
+  
+  @media (max-width: 768px) {
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+    letter-spacing: 1px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: clamp(0.6rem, 1.5vw, 0.7rem);
+    letter-spacing: 0.8px;
+  }
 `;
 
 const KevaText = styled(motion.h2)`
@@ -446,7 +483,7 @@ const RhymeText = styled.p`
 
 const Hero = () => {
   return (
-    <HeroSection>
+    <HeroSection id="home">
       <BackgroundAnimation>
         <FloatingShape
           size="60px"

@@ -15,6 +15,7 @@ const ServicesSection = styled.section`
   background: ${({ theme }) => theme.colors.background};
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 80px;
 `;
 
 const BackgroundPattern = styled.div`

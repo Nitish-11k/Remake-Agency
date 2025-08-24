@@ -183,13 +183,19 @@ const Header = ({ toggleTheme, currentTheme }: HeaderProps) => {
     setIsMobileMenuOpen(false);
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
     const href = e.currentTarget?.getAttribute('href');
     if (href) {
-      const element = document.querySelector(href);
+      const sectionId = href.replace('#', '');
+      const element = document.getElementById(sectionId);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        const headerHeight = 80; // Height of fixed header
+        const elementPosition = element.offsetTop - headerHeight;
+        window.scrollTo({
+          top: elementPosition,
+          behavior: 'smooth'
+        });
       }
     }
     closeMobileMenu();
@@ -202,7 +208,7 @@ const Header = ({ toggleTheme, currentTheme }: HeaderProps) => {
   return (
     <HeaderContainer $isScrolled={isScrolled}>
       <HeaderContent>
-        <Logo>Keva</Logo>
+        <Logo onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Keva</Logo>
         
         <Nav>
           <NavLink href="#home" onClick={handleNavClick}>Home</NavLink>
