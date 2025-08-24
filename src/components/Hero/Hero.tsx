@@ -114,6 +114,187 @@ const WaveBackground = styled.div`
   }
 `;
 
+const ThunderstormWave = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+
+  .lightning-bolt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: lightningFlash 6s ease-in-out infinite;
+  }
+
+  .lightning-bolt::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 20%;
+    width: 100%;
+    height: 200%;
+    background: 
+      radial-gradient(ellipse 200px 800px at 50% 30%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse 150px 600px at 50% 70%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse 100px 400px at 50% 50%, rgba(236, 72, 153, 0.2) 0%, transparent 50%);
+    clip-path: polygon(
+      20% 0%, 15% 15%, 25% 25%, 20% 35%, 30% 45%, 25% 55%, 35% 65%, 30% 75%, 40% 85%, 35% 95%,
+      80% 100%, 75% 85%, 85% 75%, 80% 65%, 90% 55%, 85% 45%, 95% 35%, 90% 25%, 100% 15%, 95% 5%
+    );
+    animation: lightningSpreadDown 6s ease-in-out infinite;
+    filter: blur(3px);
+  }
+
+  .lightning-bolt::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 60%;
+    width: 100%;
+    height: 200%;
+    background: 
+      radial-gradient(ellipse 150px 600px at 50% 40%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse 120px 500px at 50% 60%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse 80px 300px at 50% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+    clip-path: polygon(
+      40% 0%, 35% 20%, 45% 30%, 40% 40%, 50% 50%, 45% 60%, 55% 70%, 50% 80%, 60% 90%, 55% 100%,
+      60% 100%, 55% 80%, 65% 70%, 60% 60%, 70% 50%, 65% 40%, 75% 30%, 70% 20%, 80% 10%, 75% 0%
+    );
+    animation: lightningSpreadDown 6s ease-in-out infinite 1s;
+    filter: blur(4px);
+  }
+
+  .lightning-branch-1 {
+    position: absolute;
+    top: -30%;
+    left: 15%;
+    width: 60%;
+    height: 160%;
+    background: 
+      radial-gradient(ellipse 100px 400px at 50% 25%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse 80px 300px at 50% 75%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+    clip-path: polygon(
+      30% 0%, 25% 25%, 35% 35%, 30% 45%, 40% 55%, 35% 65%, 45% 75%, 40% 85%, 50% 95%, 45% 100%,
+      70% 100%, 65% 75%, 75% 65%, 70% 55%, 80% 45%, 75% 35%, 85% 25%, 80% 15%, 90% 5%, 85% 0%
+    );
+    animation: lightningBranchDown 5s ease-in-out infinite 1.5s;
+    filter: blur(5px);
+  }
+
+  .lightning-branch-2 {
+    position: absolute;
+    top: -40%;
+    left: 65%;
+    width: 50%;
+    height: 180%;
+    background: 
+      radial-gradient(ellipse 120px 500px at 50% 35%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse 100px 400px at 50% 65%, rgba(59, 130, 246, 0.2) 0%, transparent 50%);
+    clip-path: polygon(
+      20% 0%, 15% 20%, 25% 30%, 20% 40%, 30% 50%, 25% 60%, 35% 70%, 30% 80%, 40% 90%, 35% 100%,
+      80% 100%, 75% 80%, 85% 70%, 80% 60%, 90% 50%, 85% 40%, 95% 30%, 90% 20%, 100% 10%, 95% 0%
+    );
+    animation: lightningBranchDown 6s ease-in-out infinite 2.5s;
+    filter: blur(6px);
+  }
+
+  .cloud-spread {
+    position: absolute;
+    top: -20%;
+    left: 25%;
+    width: 70%;
+    height: 140%;
+    background: 
+      radial-gradient(ellipse 200px 600px at 50% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 150px 500px at 50% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(25px);
+    animation: cloudSpreadDown 7s ease-in-out infinite;
+  }
+
+  @keyframes lightningFlash {
+    0%, 90%, 100% {
+      opacity: 0;
+    }
+    10%, 85% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes lightningSpreadDown {
+    0% {
+      transform: translateY(-100%) scale(0.3);
+      opacity: 0;
+    }
+    25% {
+      transform: translateY(-50%) scale(0.6);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(0%) scale(1);
+      opacity: 0.5;
+    }
+    75% {
+      transform: translateY(50%) scale(0.6);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translateY(100%) scale(0.3);
+      opacity: 0;
+    }
+  }
+
+  @keyframes lightningBranchDown {
+    0% {
+      transform: translateY(-100%) scale(0.2);
+      opacity: 0;
+    }
+    30% {
+      transform: translateY(-25%) scale(0.5);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translateY(0%) scale(1);
+      opacity: 0.3;
+    }
+    70% {
+      transform: translateY(25%) scale(0.5);
+      opacity: 0.2;
+    }
+    100% {
+      transform: translateY(100%) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes cloudSpreadDown {
+    0% {
+      transform: translateY(-100%) scale(0.1);
+      opacity: 0;
+    }
+    40% {
+      transform: translateY(-30%) scale(0.5);
+      opacity: 0.15;
+    }
+    70% {
+      transform: translateY(0%) scale(1);
+      opacity: 0.25;
+    }
+    100% {
+      transform: translateY(100%) scale(0.1);
+      opacity: 0;
+    }
+  }
+`;
+
 const Container = styled.div`
   max-width: 1200px;
   margin: 0 auto;
@@ -522,6 +703,12 @@ const Hero = () => {
           delay={4}
         />
         <WaveBackground />
+        <ThunderstormWave>
+          <div className="lightning-bolt"></div>
+          <div className="lightning-branch-1"></div>
+          <div className="lightning-branch-2"></div>
+          <div className="cloud-spread"></div>
+        </ThunderstormWave>
       </BackgroundAnimation>
 
       <Container>
